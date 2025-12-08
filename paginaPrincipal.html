@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>NombreApp</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    </head>
+
+    <body class="m-0" style="box-sizing: border-box; background-color: gray;">
+        <div class="container-fluid row min-vh-100 w-100 m-0" style="background-color: gray; box-sizing: border-box">
+
+            <!-- Barra lateral izquierda -->
+            <div class="col-2 g-3 ">
+
+                <div class="flex-column align-items-start rounded m-0" style="box-sizing: border-box; background-color: #9e9e9e; height: 96.5%;">                    
+                    
+                    <div class="row m-0" style="height: 8.5%;">
+
+                        <!-- Foto y nombre de usuario / Boton desplegable -->
+                        <div class="dropdown" style="padding: -10px; color: tran">
+
+                            <!-- Foto y nombre de usuario -->
+                            <button 
+                            class="btn btn-secondary dropdown-toggle align-items-center me-3 fs-6" 
+                            type="button" 
+                            data-bs-toggle="dropdown" 
+                            aria-expanded="false" 
+                            style="background-color: transparent; border-color: transparent">
+
+                                <img src="foto perfil.png" class="col-4 rounded-circle" alt="Foto de Perfil">                 
+                                Usuario
+                                
+                            </button>
+
+                        
+                            <!-- Cerrar Sesión -->
+                            <ul class="dropdown-menu w-50" data-bs-theme="dark" >
+                                <a class="dropdown-item fs-6 w-50 text-muted text-decoration-none" href="index.html">
+                                    Cerrar Sesión
+                                </a>
+                            </ul>
+                        </div>
+
+                    </div>
+                    <!-- Agregar tarea - boton -->
+                    <div class="d-flex align-items-center justify-content-center mb-5 p-0" style="height: 8.5%; transform: translateY(50%);">
+                        <button type="button" class="btn border-0 p-0 m-0 d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#staticBackdrop" style="background: transparent;">
+                            <i class="bi bi-plus-circle-fill fs-4 me-2"></i> </button>
+                        <span class="fs-6">Agregar Tarea</span>
+                    </div>
+
+                </div>                
+            </div>
+            
+
+
+            <!-- Tres segmentos principales de contenidos: encabezado, calendario, listado de tareas || Todavia no tiene los tamaños definitivos, falta agregar las tipografías -->
+            <div class="col-10 g-3" style="background-color: gray; box-sizing: border-box">
+
+                <!-- Primer apartado -->
+                <div class="row justify-content-end rounded m-0" style="background-color: #9e9e9e ; height: 8.5%;">
+                    <p class="d-flex m-0" style="min-height: 3%; color: transparent;"></p>
+                    
+                    <!-- Nombre de la App -->
+                    <div class="d-flex col-1 align-items-center h-100"> 
+                        <!-- espaciado superior -->
+                        <p class="d-flex m-0" style="min-height: 3%; color: transparent;"></p>
+                        <!-- texto -->
+                        <h1 class="d-flex text-center fs-3" style="font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif; color: #d1d1d1;">Irupé</h1>
+                        <!-- espaciado inferior -->
+                        <p class="d-flex m-0" style="min-height: 3%; color: transparent;"></p>
+                    </div>
+
+                    <!-- Imagen del logo -->
+                    <div class="d-flex col-1 h-100 m-0"> 
+                        <img class="img-fluid rounded-circle" src="logoTransparente.png" alt="IrupéLogotipo">
+                    </div>                                       
+                </div>
+
+                <!-- espacio entre secciones -->
+                <p class="d-flex m-0" style="height: 3%; color: transparent;">a</p>
+
+                <!-- Segundo apartado - Calendario semanal -->
+                <div class="row justify-content rounded m-0" style="background-color: #9e9e9e; height: 32%;">
+                    <div class="row m-0" style="height: 3%;"></div>
+
+                    <!-- encabezado mes+año+flechas -->
+                    <div class="row m-0" style="height: 17%;">
+                        <div class="col-1 m-0">←</div>
+                        <div class="col-10 d-flex justify-content-center align-items-center m-0 p-0 b-0">
+                            <div id="mes" class="fs-5 text-center m-0" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif; transform: translateX(-5%);">Noviembre</div>
+                            <div id="anio" class="fs-5 text-center m-0" style="font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif; transform: translateX(5%);" >2025</div>
+                        </div>                                               
+                        <div class="col-1 m-0"><div class="row m-0 justify-content-end">→</div></div>
+                    </div>
+
+                    <!-- fechas de la semana - circulares -->
+                    <div class="row justify-content-center align-items-center text-center m-0 p-0 position-relative" style="height: 45%;">
+                        
+                        <!-- Eje linea punteada -->
+                        <div style="position: absolute; top: 50%; left: 2%; width: 96%; border-top: 0.12em dotted grey; transform: translateY(-50%); z-index: 0;"></div>
+                        <div class="row m-0 p-0"></div>
+                            
+                        <!-- Fechas -->
+                        <div class="row m-0 p-0 w-100" style="height: 39%; z-index: 1; position: relative;">
+                            
+                            <!-- Domingo -->
+                            <div class="col-2 m-0 p-0">
+
+                                <!-- circulos -->
+                                <div class="d-flex align-items-center justify-content-around m-0 p-0">
+
+                                    <!-- Pequeño transparente -->
+                                    <div class="p-0" style="width: 0.75em; height: 3.2em; border-radius: 50%; background-color: transparent; margin-left: -7.5%"></div>
+                                    
+                                    <!-- Grande domingo || Pasar el font-size de px a rem/em -->
+                                    <div class="d-flex fs-6 align-items-center justify-content-center m-0 p-0" 
+                                         style="width: 2.4em; height: 2.4em; border-radius: 50%; background-color: black; color: white; font-weight: bold;">
+                                        23
+                                    </div>
+                                    
+                                    <!-- pequeño -->
+                                    <div class="p-0" style="width: 0.75em; height: 0.75em; border-radius: 50%; background-color: black; margin-right: -7.5%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Lunes y Martnes -->
+                            <div class="col-3 m-0 p-0">
+
+                                <!-- circulos -->
+                                <div class="d-flex align-items-center justify-content-between m-0 p-0">
+                                    
+                                    <!-- pequeño -->
+                                    <div class="m-0 p-0" style="width: 0.3em; height: 3.2em; border-radius: 50%; background-color: transparent; margin-left: -15%"></div>
+                                    
+                                    <!-- Grande lunes || Pasar el font-size de px a rem/em -->
+                                    <div class="d-flex fs-6 align-items-center justify-content-center p-0" 
+                                         style="width: 2.4em; height: 2.4em; border-radius: 50%; background-color: black; color: white; font-weight: bold; margin-left: -4%">
+                                        24
+                                    </div>
+                                                                        
+                                    <!-- pequeño -->
+                                    <div class="m-0 p-0" style="width: 0.75em; height: 0.75em; border-radius: 50%; background-color: black"></div>
+                                                                                                           
+                                    <!-- Grande martes || Pasar el font-size de px a rem/em -->
+                                    <div class="d-flex fs-6 align-items-center justify-content-center p-0" 
+                                         style="width: 2.4em; height: 2.4em; border-radius: 50%; background-color: black; color: white; font-weight: bold; margin-right: -4%">
+                                        25
+                                    </div>
+                                    
+                                    <!-- pequeño -->
+                                    <div class="m-0 p-0" style="width: 0.3em; height: 0.3em; border-radius: 50%; background-color: transparent; margin-right: -15%"></div>
+                                </div>                                
+                            </div>
+
+                            <!-- Miercoles -->
+                            <div class="col-2 m-0 p-0" >
+                                
+                                <!-- circulos -->
+                                <div class="d-flex align-items-center justify-content-around m-0 p-0">
+                                    <!-- pequeño -->
+                                    <div class="p-0" style="width: 0.75em; height: 0.75em; border-radius: 50%; background-color: black; margin-left: -1.5%"></div>
+                                    <!-- pequeño para espaciado -->
+                                    <div class="m-0 p-0" style="width: 0em; height: 3.2em; border-radius: 0%; background-color: transparent"></div>
+                                    <!-- Grande miercoles || Pasar el font-size de px a rem/em -->
+                                    <div class="d-flex fs-6 align-items-center justify-content-center m-0 p-0" 
+                                         style="width: 2.4em; height: 2.4em; border-radius: 50%; background-color: black; color: white; font-weight: bold;">
+                                        26
+                                    </div>
+                                    <!-- pequeño para espaciado -->
+                                    <div class="m-0 p-0" style="width: 0em; height: 3.2em; border-radius: 0%; background-color: transparent"></div>
+                                    <!-- pequeño -->
+                                    <div class="p-0" style="width: 0.75em; height: 0.75em; border-radius: 50%; background-color: black; margin-right: -1.5%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Jueves y Viernes -->
+                            <div class="col-3 m-0 p-0">
+
+                                <!-- El día resaltado no tiene espaciado superior -->
+
+                                <!-- circulos -->
+                                <div class="d-flex align-items-center justify-content-around m-0 p-0">
+                                    <!-- pequeño transparente-->
+                                    <div class="p-0" style="width: 0.75em; height: 0.75em; border-radius: 50%; background-color: transparent; margin-left: -15%"></div>
+                                    <!-- Grande jueves Resaltado-->
+                                    <div class="d-flex align-items-center justify-content-center fs-4" 
+                                         style="width: 2.1em; height: 2.1em; border-radius: 50%; background-color: black; color: white; font-weight: bold; margin-left: -4%">
+                                        27
+                                    </div>
+                                    <!-- pequeño -->                                  
+                                    <div class="p-0" style="width: 0.75em; height: 0.75em; border-radius: 50%; background-color: black;  margin-left: -3%"></div>
+                                    <!-- Grande viernes-->                                   
+                                    <div class="d-flex fs-6 align-items-center justify-content-center p-0" 
+                                         style="width: 2.4em; height: 2.4em; border-radius: 50%; background-color: black; color: white; font-weight: bold; margin-right: -2%">
+                                        28
+                                    </div>
+                                    <!-- pequeño transparente -->
+                                    <div class="p-0" style="width: 0.75em; height: 0.75em; border-radius: 50%; background-color: transparent; margin-right: -15%"></div>
+                                </div>                                
+                            </div>
+
+                            <!-- Sabado -->
+                            <div class="col-2 m-0 p-0" >
+
+                                <!-- circulos -->
+                                <div class="d-flex align-items-center justify-content-around m-0 p-0">
+                                    <!-- pequeño -->
+                                    <div class="p-0" style="width: 0.75em; height: 0.75em; border-radius: 50%; background-color: black; margin-left: -7.5%"></div>
+                                    <!-- Grande sabado -->
+                                    <div class="d-flex fs-6 align-items-center justify-content-center m-0 p-0" 
+                                         style="width: 2.4em; height: 2.4em; border-radius: 50%; background-color: black; color: white; font-weight: bold;">
+                                        29
+                                    </div>
+                                    <!-- pequeño transparente -->
+                                    <div class="p-0" style="width: 0.75em; height: 3.2em; border-radius: 50%; background-color: transparent; margin-left: -7.5%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row m-0 p-0" style="height: 35%"></div>
+                        
+
+                        
+                    </div>
+                    
+                    
+                    <!-- dias de la semana - rectangulos -->
+                    <div class="row m-0 p-0" style="height: 35%">
+                        <!-- Domingo -->
+                        <div class="col-2 m-0 p-0" >
+                            <div class="row fs-4 m-0 p-0 justify-content-center align-items-center">
+                                <div class="col-8 text-center" style="background-color: #d1d1d1; font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">
+                                    D
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lunes y Martes -->
+                        <div class="col-3 m-0 p-0">
+                            <div class="row m-0 p-0 justify-content-between ">
+                                <div class="col-5 fs-4 m-0 p-0 text-center" style="background-color: #d1d1d1; width: 45%; font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">
+                                    L
+                                </div>
+                                <div class="col-5 fs-4 m-0 p-0 text-center" style="background-color: #d1d1d1; width: 45%; font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">
+                                    M
+                                </div>
+                            </div>
+                            
+                        </div>
+
+                        <!-- Miercoles -->
+                        <div class="col-2 m-0 p-0" >
+                            <div class="row m-0 p-0 justify-content-center align-items-center">
+                                <div class="col-8 fs-4 text-center" style="background-color: #d1d1d1;; font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">
+                                    M
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Jueves y Viernes -->
+                        <div class="col-3 m-0 p-0">
+                            <div class="row m-0 p-0 justify-content-between">
+                                <div class="col-5 fs-4 m-0 p-0 text-center" style="background-color: #d1d1d1; width: 45%;; font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">
+                                    J
+                                </div>
+                                <div class="col-5 fs-4 m-0 p-0 text-center" style="background-color: #d1d1d1; width: 45%;; font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">
+                                    V
+                                </div>
+                            </div>
+                            
+                        </div>
+
+                        <!-- Sabado -->
+                        <div class="col-2 m-0 p-0" >
+                            <div class="row m-0 p-0 justify-content-center align-items-center">
+                                <div class="col-8 fs-4 text-center" style="background-color: #d1d1d1;; font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;">
+                                    S
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+                <!-- espacio entre secciones -->
+                <p class=" d-flex m-0" style="height: 3%; color: transparent">a</p>
+
+                <!-- Tercer apartado -->
+                <div class="row justify-content rounded m-0 p-0" style="background-color: #9e9e9e; height: 50%; box-sizing: border-box">
+                    <div class="m-0 p-0 b-0" style="width: 2%; z-index: 5; background-color: 9e9e9e;"></div>
+                    <div class="flex-column m-0 p-0 b-0" style="width: 96%">
+                        <div class=" m-0 p-0 b-0" style="height: 6%; width: 100%"></div>
+                        <div class="flex-column overflow-auto m-0 p-0 b-0" style="height: 13em; width: 100%">
+                            <!-- Ejemplo de tarea -->
+                            <!-- <div class="m-0 p-0 d-flex align-items-center" style="border-radius: 12px;border: 1px solid #dee2e6; box-sizing: border-box; background-color: #dee2e6;">
+                                <input  class="form-check-input d-flex m-0 p-0" 
+                                        type="checkbox" 
+                                        id="check1" 
+                                        onchange="this.nextElementSibling.style.textDecoration = this.checked ? 'line-through' : 'none'; 
+                                                    this.nextElementSibling.style.color = this.checked ? '#adb5bd' : 'inherit';"
+                                        style="cursor: pointer; transform: translateX(50%);">
+                                <label class="form-check-label d-flex m-0 p-0" for="check1" 
+                                    style="cursor: pointer; transform: translateX(15%)">
+                                    Tarea número uno
+                                </label>
+                            </div>
+                            <p class=" d-flex m-0" style="height: 0.3em; color: transparent">a</p>                            -->
+                            
+                        </div>
+                        <div id="bordeInferior" class="m-0 p-0 b-0" style="min-height: 6%; width: 100%; background-color: #9e9e9e"></div>
+                    </div>
+                    <div class="d-flex m-0 p-0 b-0" style="width: 2%; background-color: transparent"></div>
+                    
+                </div>
+
+                <!-- espaciado inferior -->
+                <p class=" d-flex m-0" style="height: 3.5%; color: transparent"></p>
+            </div> 
+
+            <!-- Modal de Tareas-->
+            <div class="modal fade modal-lg " id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true" >
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content" style="border-radius: 4%; width: 90%; margin-left: 5%;">
+                        <div class="modal-header b-0 mb-0 pb-0" style="border: white;">                        
+                            <h5 class="modal-title fs-5" id="staticBackdropLabel">Agregar nueva tarea</h5>
+                        </div>
+                        <div class="modal-body b-0" style="border: white;">
+                            <form>
+                                <div class="m-0 p-0">
+                                    <input type="text" class="form-control" id="tareaNombre" placeholder="Titulo" style="height: 3em;">
+                                </div>
+                                <div class="my-2">
+                                    <textarea type="text" class="form-control text-start pb-5" id="tareaNombre" placeholder="Descripción" style="height: 6em;"></textarea>
+                                </div>
+
+                                <div class="m-0 p-0">
+                                    <label class="fs-6 form-label text-muted mb-0" >Establecer fecha</label>
+                                    <input type="date" class="form-control" id="tareaFecha" style="height: 3em; width: 9em;">
+                                </div>
+
+                                <div class="m-0 p-0 align-items-center ">
+                                    <label class="form-label">Prioridad</label>
+                                    <div class="d-flex align-items-center justify-content-between">
+                                        <div class="col-4 form-check ms-5">
+                                            <input class="form-check-input btn-secondary" data-bs-theme="dark" type="radio" name="radioDefault" id="radioDefault1">
+                                            <label class="form-check-label" for="radioDefault1">
+                                                ALTA
+                                            </label>
+                                        </div>
+                                        <div class="col-4 form-check">
+                                            <input class="form-check-input btn-secondary" data-bs-theme="dark" type="radio" name="radioDefault" id="radioDefault2" checked>
+                                            <label class="form-check-label" for="radioDefault2">
+                                                MEDIA
+                                            </label>
+                                        </div>
+                                        <div class="col-4 form-check">
+                                            <input class="form-check-input btn-secondary" data-bs-theme="dark" type="radio" name="radioDefault" id="radioDefault2" checked>
+                                            <label class="form-check-label" for="radioDefault2">
+                                                BAJA
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </form>
+                        </div>
+                        
+                        <div class="modal-footer b-0" style="border: white;">
+                            <button type="submit" class="btn btn-light fw-bold text-muted" id="btnGuardarTarea">Guardar</button>
+                            <button type="reset" class="btn btn-light fw-bold text-muted" data-bs-dismiss="modal">Cancelar</button>
+                        </div>
+                    </div>
+            </div>
+        
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    </body>
+</html>
